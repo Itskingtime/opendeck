@@ -1,0 +1,109 @@
+{
+  "name": "opendeck",
+  "productName": "OpenDeck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One desktop app for every AI model on OpenRouter",
+  "author": "OpenDeck contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/Itskingtime/opendeck",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Itskingtime/opendeck.git"
+  },
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite build && electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run --dir tests/unit",
+    "test:live": "vitest run --dir tests/live",
+    "test:e2e": "electron-vite build && playwright test",
+    "check": "npm run typecheck && npm test",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "electron-vite build && electron-builder --win nsis --x64 --publish never",
+    "postinstall": "install-electron"
+  },
+  "build": {
+    "appId": "OpenDeck.App",
+    "productName": "OpenDeck",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      "THIRD-PARTY-NOTICES.txt"
+    ],
+    "asarUnpack": [
+      "**/node_modules/node-pty/**",
+      "**/node_modules/koffi/**",
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**",
+      "**/node_modules/pdfjs-dist/**"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "OpenDeck",
+      "artifactName": "OpenDeck-Setup-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@mozilla/readability": "0.6.0",
+    "@xterm/headless": "6.0.0",
+    "ajv": "8.20.0",
+    "cheerio": "1.2.0",
+    "koffi": "3.4.1",
+    "linkedom": "0.18.15",
+    "mammoth": "1.13.1",
+    "node-pty": "1.1.0",
+    "pdfjs-dist": "6.5.438",
+    "sharp": "0.35.6",
+    "tree-kill": "1.2.2",
+    "turndown": "7.2.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/typography": "0.5.20",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/turndown": "5.0.6",
+    "@vitejs/plugin-react": "6.3.1",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "highlight.js": "11.12.0",
+    "jszip": "3.10.2",
+    "pdf-lib": "1.17.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "rehype-highlight": "7.0.2",
+    "remark-gfm": "4.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "zustand": "5.1.0"
+  }
+}

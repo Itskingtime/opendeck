@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-label: var(--label);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-link: var(--link);
+  --color-red: var(--red);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --font-sans: "Geist Variable", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Cascadia Code", Consolas, monospace;
+}
+/* Square corners everywhere: every rounded-* class follows these. rounded-full stays round. */
+@theme {
+  --radius: 2px;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+}
+
+/* One theme: black. main.tsx keeps the class "dark" on <html>. */
+:root {
+  color-scheme: dark;
+  --bg: #000000;          /* window, top bar, chat list, chat */
+  --surface: #141414;     /* cards, inputs, menus, user messages, selected rows */
+  --surface-2: #1f1f1f;   /* hover on a surface, inline code */
+  --surface-3: #3a3a3a;   /* grey buttons */
+  --label: #272727;       /* label boxes behind sentences */
+  --border: #262626;      /* hairlines */
+  --border-strong: #3a3a3a; /* dialog and menu outlines, outline buttons */
+  --text: #ffffff;
+  --muted: #999999;       /* secondary text (white at 60%) */
+  --dim: #5c5c5c;         /* group headers, ids, hints */
+  --accent: #0055ff;      /* badges, section icons, selection, checkboxes */
+  --link: #5b8cff;        /* links and blue text (readable on black) */
+  --red: #ff1a1a;         /* the tick on section lines */
+  --danger: #ff1a1a;
+  --warn: #f5a524;
+}
+
+@layer components {
+  .btn, .btn-primary, .btn-ghost, .btn-danger {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 10px;
+    border-radius: 2px; border: 1px solid transparent; font-size: 14px; line-height: 20px; font-weight: 500;
+    white-space: nowrap; cursor: pointer;
+  }
+  .btn { background: var(--surface-3); color: var(--text); }
+  .btn:hover { background: #4a4a4a; }
+  .btn-primary { background: #ffffff; color: #000000; }
+  .btn-primary:hover { background: #e6e6e6; }
+  .btn-ghost { background: transparent; border-color: var(--border-strong); color: var(--text); }
+  .btn-ghost:hover { background: var(--surface); }
+  .btn-danger { background: var(--danger); color: #ffffff; }
+  .btn-danger:hover { background: #e01010; }
+  :is(.btn, .btn-primary, .btn-ghost, .btn-danger):disabled { opacity: .4; cursor: not-allowed; }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+    border-radius: 2px; color: var(--muted);
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+  .input, .select {
+    height: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+    padding: 0 10px; color: var(--text); outline: none;
+  }
+  .input:hover, .select:hover { border-color: var(--border-strong); }
+  .input:focus, .select:focus { border-color: #ffffff; }
+  .input::placeholder { color: var(--dim); }
+  .chip {
+    height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 2px; color: var(--muted);
+  }
+  .chip:hover { color: var(--text); }
+  .chip[aria-pressed="true"] { background: #ffffff; border-color: #ffffff; color: #000000; }
+  .tag {
+    display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; border: 1px solid var(--border-strong);
+    color: var(--muted); text-transform: uppercase; letter-spacing: .04em;
+  }
+  .badge {
+    display: inline-block; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .025em; padding: 0 6px;
+    background: var(--accent); color: #ffffff; text-transform: uppercase;
+  }
+  .label-box {
+    background: var(--label); padding: 1px 8px; line-height: 1.75;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  .rule { position: relative; height: 1px; background: var(--border); }
+  .rule::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 1px; background: var(--red); }
+  .drag { -webkit-app-region: drag; app-region: drag; }
+  .no-drag { -webkit-app-region: no-drag; app-region: no-drag; }
+}
+
+::selection { background: var(--accent); color: #ffffff; }
+/* In the base layer, so that outline-none and the .input/.select styles can take the ring away (the message box has its own border). */
+@layer base {
+  :focus-visible { outline: 1px solid #ffffff; outline-offset: 2px; }
+}
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* Markdown (Tailwind typography) follows the theme tokens, so no separate "invert" class is needed. */
+.prose {
+  --tw-prose-body: var(--text);
+  --tw-prose-headings: var(--text);
+  --tw-prose-lead: var(--text);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--text);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--text);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--text);
+  --tw-prose-pre-code: inherit;
+  --tw-prose-pre-bg: transparent;
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.75rem;
+}
+.prose thead th {
+  background: var(--surface-2);
+}
+.prose :not(pre) > code {
+  background: var(--surface-2);
+  border-radius: 2px;
+  padding: 0.1rem 0.3rem;
+}
+/* The code block (CodeBlock.tsx) paints the background; the highlighting theme only colours the words. */
+pre code.hljs {
+  background: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+}

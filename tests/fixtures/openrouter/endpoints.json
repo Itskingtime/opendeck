@@ -1,0 +1,59 @@
+{
+  "data": {
+    "id": "deepseek/deepseek-v4.1-flash-1017",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+    "endpoints": [
+      {
+        "provider_name": "Novita",
+        "tag": "novita/fp8",
+        "quantization": "unknown",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 131072,
+        "pricing": { "prompt": "0.000000078", "completion": "0.00000031", "input_cache_read": "0.000000016", "discount": 0.51 },
+        "supported_parameters": ["max_tokens", "temperature", "tools", "tool_choice"],
+        "supports_tool_choice": true,
+        "uptime_last_5m": 100,
+        "uptime_last_30m": 98.2,
+        "uptime_last_1d": 97.5,
+        "supports_implicit_caching": false,
+        "latency_last_30m": { "p50": 1200, "p75": 1500, "p90": 2100, "p99": 3900 },
+        "throughput_last_30m": { "p50": 71, "p75": 80, "p90": 90, "p99": 101 }
+      },
+      {
+        "provider_name": "DeepInfra",
+        "tag": "deepinfra/fp8",
+        "quantization": "fp8",
+        "status": 0,
+        "context_length": 1048576,
+        "max_completion_tokens": 393216,
+        "pricing": { "prompt": "0.00000002", "completion": "0.0000002", "input_cache_read": "0.000000004", "discount": 0 },
+        "supported_parameters": ["max_tokens", "reasoning", "temperature", "tools", "tool_choice"],
+        "supports_tool_choice": true,
+        "uptime_last_5m": 100,
+        "uptime_last_30m": 99.8,
+        "uptime_last_1d": 99.5,
+        "supports_implicit_caching": true,
+        "latency_last_30m": { "p50": 810, "p75": 1100, "p90": 1500, "p99": 2600 },
+        "throughput_last_30m": { "p50": 92.5, "p75": 110, "p90": 130, "p99": 160 }
+      },
+      {
+        "provider_name": "FastHost",
+        "tag": "fasthost/fp4",
+        "quantization": "fp4",
+        "status": -5,
+        "context_length": 524288,
+        "max_completion_tokens": null,
+        "pricing": { "prompt": "0.00000001", "completion": "0.0000001", "discount": 0 },
+        "supported_parameters": ["max_tokens", "temperature"],
+        "supports_tool_choice": false,
+        "uptime_last_5m": 0,
+        "uptime_last_30m": null,
+        "uptime_last_1d": 12.5,
+        "supports_implicit_caching": false,
+        "latency_last_30m": null,
+        "throughput_last_30m": null
+      }
+    ]
+  }
+}
