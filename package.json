@@ -57,7 +57,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "shortcutName": "OpenDeck",
-      "artifactName": "OpenDeck-Setup-${version}.${ext}"
+      "artifactName": "OpenDeck-Setup.${ext}"
     }
   },
   "dependencies": {

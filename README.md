@@ -2,7 +2,23 @@
 
 One desktop app for every AI model on OpenRouter. Bring your own key.
 
-![A chat in OpenDeck](docs/screenshots/chat.png)
+## [⬇ Download OpenDeck for Windows](https://github.com/Itskingtime/opendeck/releases/latest/download/OpenDeck-Setup.exe)
+
+One installer, about 150 MB, for Windows 10 and 11 (64-bit). **You don't need Node.js, npm or anything else.**
+The green **Code** button (Download ZIP or clone) gives you the source code, not the app.
+
+1. Click the download link above, then run `OpenDeck-Setup.exe`. Windows may say "Windows protected your PC" because
+   the installer is not signed: click **More info**, then **Run anyway**.
+2. Make a key at <https://openrouter.ai/settings/keys> and add some credit to your OpenRouter account.
+3. Paste the key on the first screen.
+
+![The first screen asks for your key](docs/screenshots/setup.png)
+
+Prefer the terminal? With the [GitHub CLI](https://cli.github.com), this saves the installer to the current folder:
+
+```powershell
+gh release download --repo Itskingtime/opendeck --pattern "OpenDeck-Setup.exe"
+```
 
 ## What it does
 
@@ -12,22 +28,9 @@ One desktop app for every AI model on OpenRouter. Bring your own key.
 - Tools the AI can use: files, a terminal and web search. Projects and MCP servers.
 - Take control: the AI can use the mouse and keyboard, only when you switch it on.
 
+![A chat in OpenDeck](docs/screenshots/chat.png)
+
 ![The Models page](docs/screenshots/models.png)
-
-## Download
-
-Get the latest `OpenDeck-Setup-x.y.z.exe` from the [Releases page](https://github.com/Itskingtime/opendeck/releases/latest). It runs on Windows 10 and 11, 64-bit.
-
-Windows may say "Windows protected your PC" because the installer is not signed. Click **More info**, then
-**Run anyway**.
-
-## Get started
-
-1. Make a key at <https://openrouter.ai/settings/keys>.
-2. Add some credit to your OpenRouter account.
-3. Paste the key on the first screen.
-
-![The first screen asks for your key](docs/screenshots/setup.png)
 
 ## Costs
 
@@ -49,9 +52,11 @@ Add a DeepSeek key in Settings > Keys to use DeepSeek's own API and DeepSeek Sea
 
 ## MCP servers
 
-MCP servers that are started with `npx` need Node.js installed.
+OpenDeck itself needs no Node.js. Only MCP servers that are started with `npx` do.
 
-## Build from source
+## For developers: build from source
+
+Only needed to change the code. To use OpenDeck, download the installer at the top of this page.
 
 You need Windows and Node 24.
 
